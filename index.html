@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909"><meta name="description" content="A personal university deadline and exam planner.">
+  <title>Campus Planner</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">C</div><div><strong>Campus Planner</strong><small>ACADEMIC ORGANIZER</small></div></div>
+    <nav class="nav">
+      <button class="nav-link active" data-page="overview"><span>⌂</span> Overview</button>
+      <button class="nav-link" data-page="calendar"><span>▦</span> Calendar</button>
+      <button class="nav-link" data-page="events"><span>☷</span> My Events</button>
+      <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="sync-mini"><span class="pulse"></span><span id="sidebarSync">Saved on this device</span></div><button id="installBtn" class="install-btn hidden">＋ Install app</button></div>
+  </aside>
+  <main class="main">
+    <header class="page-header"><div><p class="eyebrow">YOUR ACADEMIC COMPANION</p><h1 id="pageTitle">Overview</h1><p class="muted">Keep every CT, exam and presentation on track.</p></div><div class="header-right"><span id="todayDate"></span><button id="quickAdd" class="primary small">＋ Add event</button></div></header>
+
+    <section class="page active" id="page-overview">
+      <div class="stats">
+        <article class="stat-card"><span>Total events</span><strong id="totalCount">0</strong><small>Across your schedule</small></article>
+        <article class="stat-card"><span>Upcoming</span><strong id="upcomingCount">0</strong><small>Still to come</small></article>
+        <article class="stat-card"><span>Today</span><strong id="todayCount">0</strong><small>Scheduled for today</small></article>
+      </div>
+      <div class="content-grid">
+        <section class="panel next-panel"><div class="section-head"><div><span class="label">COMING UP</span><h2>Next events</h2></div><button class="text-btn" data-goto="events">View all →</button></div><div id="overviewList" class="event-list"></div></section>
+        <section class="panel mini-calendar"><div class="section-head"><div><span class="label">AT A GLANCE</span><h2 id="overviewMonth">This month</h2></div><button class="text-btn" data-goto="calendar">Open calendar →</button></div><div id="overviewCalendar" class="mini-grid"></div><p class="muted small-note" id="overviewCalendarHint"></p></section>
+      </div>
+    </section>
+
+    <section class="page" id="page-calendar">
+      <section class="panel"><div class="section-head"><div><span class="label">MONTHLY SCHEDULE</span><h2 id="monthTitle">Calendar</h2></div><div class="actions"><button id="prevMonth" class="ghost">‹</button><button id="todayMonth" class="ghost">Today</button><button id="nextMonth" class="ghost">›</button></div></div>
+        <div class="calendar-week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div id="calendarGrid" class="calendar-grid"></div>
+        <div class="selected-day"><strong id="selectedDayLabel">Select a date</strong><div id="selectedDayEvents" class="event-list"></div></div>
+      </section>
+    </section>
+
+    <section class="page" id="page-events">
+      <section class="panel form-panel" id="addPanel"><div class="section-head"><div><span class="label">NEW REMINDER</span><h2>Add an event</h2></div></div>
+        <form id="eventForm">
+          <label>Event name<input id="title" required maxlength="80" placeholder="e.g. CT 1 — Data Structures"></label>
+          <label>Course / subject<input id="course" maxlength="80" placeholder="e.g. Database Systems"></label>
+          <label>Topic / chapters<input id="topic" maxlength="180" placeholder="e.g. Normalization, 1NF–3NF"></label>
+          <div class="row"><label>Date<input id="date" type="date" required></label><label>Time<input id="time" type="time" required></label></div>
+          <label>Remind me<select id="remind"><option value="0">At event time</option><option value="5">5 minutes before</option><option value="15" selected>15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></label>
+          <label>Note<textarea id="note" rows="2" maxlength="500" placeholder="Room number, teacher instructions, preparation notes..."></textarea></label>
+          <button class="primary" type="submit">＋ Save event</button>
+        </form>
+      </section>
+      <section class="panel"><div class="section-head"><div><span class="label">YOUR SCHEDULE</span><h2>All events</h2></div><select id="filter"><option value="all">All events</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select></div><div id="eventList" class="event-list"></div></section>
+    </section>
+
+    <section class="page" id="page-settings">
+      <section class="panel settings-panel"><div class="section-head"><div><span class="label">APPEARANCE</span><h2>Theme</h2></div></div><p class="muted">Choose how Campus Planner looks on this device.</p>
+        <div class="theme-options">
+          <button class="theme-choice" data-theme="light"><i class="swatch light-swatch"></i><span>Light</span></button>
+          <button class="theme-choice" data-theme="dark"><i class="swatch dark-swatch"></i><span>Dark</span></button>
+          <button class="theme-choice" data-theme="forest"><i class="swatch forest-swatch"></i><span>Forest</span></button>
+          <button class="theme-choice" data-theme="rose"><i class="swatch rose-swatch"></i><span>Rose</span></button>
+          <button class="theme-choice" data-theme="violet"><i class="swatch violet-swatch"></i><span>Violet</span></button>
+        </div>
+      </section>
+      <section class="panel settings-panel"><div class="section-head"><div><span class="label">REMINDERS</span><h2>Notifications & vibration</h2></div></div>
+        <div class="setting-row"><div><strong>Vibration</strong><p class="muted">Vibrate when an event reminder appears (if supported).</p></div><label class="switch"><input type="checkbox" id="vibrationToggle"><span></span></label></div>
+        <div class="setting-row"><div><strong>Browser notifications</strong><p class="muted">Allow notifications so reminders can be displayed.</p></div><button id="notificationBtn" class="ghost">Enable notifications</button></div>
+        <p class="hint">Reminder alarms are best-effort. Browsers may delay them if the app is closed or the phone restricts background activity.</p>
+      </section>
+      <section class="panel settings-panel"><div class="section-head"><div><span class="label">BACKUP & RESTORE</span><h2>Google Drive</h2></div></div>
+        <p class="muted">Keep a private backup of your schedule in your Google Drive app data.</p>
+        <p id="syncStatus" class="status">Not connected · Saved on this device</p><div class="actions"><button id="googleBtn" class="google">Sign in with Google</button><button id="syncBtn" class="ghost" disabled>Sync now</button></div>
+        <p class="hint">Google Drive backup requires a one-time OAuth Client ID setup. See README.md. Local data stays on this device even if you do not connect Google.</p>
+      </section>
+      <section class="panel settings-panel"><div class="section-head"><div><span class="label">YOUR DATA</span><h2>Local storage</h2></div></div><p class="muted">Your events are automatically saved in this browser on this device.</p><button id="exportBtn" class="ghost">Export schedule (JSON)</button></section>
+    </section>
+    <footer>Campus Planner · Your schedule is stored locally on this device.</footer>
+  </main>
+</div>
+
+<dialog id="editDialog"><form id="editForm" method="dialog"><h2>Edit event</h2><input type="hidden" id="editId">
+<label>Event name<input id="editTitle" required maxlength="80"></label><label>Course / subject<input id="editCourse"></label><label>Topic / chapters<input id="editTopic"></label>
+<div class="row"><label>Date<input id="editDate" type="date" required></label><label>Time<input id="editTime" type="time" required></label></div>
+<label>Remind me<select id="editRemind"><option value="0">At event time</option><option value="5">5 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></label>
+<label>Note<textarea id="editNote" rows="2"></textarea></label>
+<div class="prep-editor"><strong>Preparation checklist</strong><div id="prepEditorList"></div><div class="row prep-add"><input id="newPrepTask" placeholder="Add a preparation task"><button type="button" id="addPrepTask" class="ghost">Add task</button></div></div>
+<div class="actions"><button class="ghost" value="cancel">Cancel</button><button class="primary" id="updateBtn" value="default">Update</button></div></form></dialog>
+<script src="https://accounts.google.com/gsi/client" async defer></script><script src="app.js"></script>
+</body></html>
